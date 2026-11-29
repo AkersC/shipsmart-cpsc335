@@ -369,6 +369,28 @@ def mst_kruskal(nodes, edges):
 # =====================================================================
 # PART 7 - String matching                                     (Week 12)
 # =====================================================================
+def build_fail(pattern):
+    """Helper for kmp_search. fail[i] = length of the longest proper prefix of
+    pattern[:i+1] that is also a suffix of it. O(m)."""
+    m = len(pattern)
+    fail = [0] * m
+    length = 0  # length of the current matching prefix
+    i = 1  # fail[0] is always 0
+
+    while i < m:
+        if pattern[i] == pattern[length]:
+            length += 1
+            fail[i] = length
+            i += 1
+        elif length > 0:
+            length = fail[length - 1]  # fall back to a shorter prefix; don't move i
+        else:
+            fail[i] = 0
+            i += 1
+
+    return fail
+
+
 def kmp_search(text, pattern):
     """Knuth-Morris-Pratt. Return a list of EVERY start index where pattern
     occurs in text, overlapping matches included. Empty pattern -> [].
@@ -379,7 +401,28 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    m = len(pattern)
+    if m == 0:
+        return []
+
+    fail = build_fail(pattern)
+    matches = []
+    i = 0  # position in text (never moves backward)
+    j = 0  # number of pattern characters matched so far
+
+    while i < len(text):
+        if text[i] == pattern[j]:
+            i += 1
+            j += 1
+            if j == m:
+                matches.append(i - m)  # match started m characters back
+                j = fail[j - 1]  # keep the partial match to catch overlaps
+        elif j > 0:
+            j = fail[j - 1]  # fall back in the pattern, retry same text char
+        else:
+            i += 1  # nothing matched, move on in the text
+
+    return matches
 
 
 # =====================================================================
