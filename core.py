@@ -45,7 +45,19 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-    raise NotImplementedError("Part 1: build_index")
+    index = {}
+    duplicates = []
+    reported = set()  # keys already in duplicates, for an O(1) check
+
+    for record in records:
+        k = record[key]
+        if k not in index:
+            index[k] = record  # first time seen: keep this record
+        elif k not in reported:
+            duplicates.append(k)  # seen before: report it once
+            reported.add(k)
+
+    return (index, duplicates)
 
 
 # =====================================================================
@@ -242,15 +254,14 @@ def dp_select(items, capacity):
     n = len(items)
 
     best = [[0] * (capacity + 1) for _ in range(n + 1)]
-    for i in range (1, n + 1):
+    for i in range(1, n + 1):
         w = items[i - 1]["weight"]
         v = items[i - 1]["value"]
 
-        for c in range (capacity + 1):
+        for c in range(capacity + 1):
             best[i][c] = best[i - 1][c]
             if w <= c and best[i - 1][c - w] + v > best[i][c]:
                 best[i][c] = best[i - 1][c - w] + v
-
 
     taken = []
     c = capacity
@@ -283,7 +294,6 @@ def bfs_reachable(graph, start, blocked_edge=None):
     while queue:
         u = queue.popleft()
         for v, _ in graph.get(u, []):
-
             if blocked_edge == (u, v) or blocked_edge == (v, u):
                 continue
             if v not in hops:
@@ -304,7 +314,7 @@ def dijkstra(graph, start):
     prev = {start: None}
     heap = MinHeap()
     heap.push(0, start)
-    while len (heap) > 0:
+    while len(heap) > 0:
         d, u = heap.pop()
         if d > dist[u]:
             continue
@@ -354,8 +364,6 @@ def mst_kruskal(nodes, edges):
             tree.append((u, v, cost))
             total += cost
     return tree, total
-
-
 
 
 # =====================================================================
