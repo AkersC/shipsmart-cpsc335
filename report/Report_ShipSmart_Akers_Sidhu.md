@@ -109,4 +109,4 @@ DP gets **35 more delivery value (about 15% more)**.
 ## 9. Contributions
 **Casey Akers (Student A):** I implemented Part 1 (`build_index`), Part 2 (`merge_sort` and `lower_bound`), Part 3 (`MinHeap`), Part 7 (`kmp_search` with the `build_fail` helper), and both Part 8 tour functions. I wrote Parts 2 and 3 first because greedy, Kruskal and Dijkstra depend on them. Beyond `check_project.py`, I tested my functions on edge cases (empty inputs, ties, popping a one-item heap, overlapping KMP matches) and with randomized stress tests against reference answers. I also set up the GitHub repository and deployed the app on Streamlit Community Cloud.
 
-**Dapinder Sidhu (Student B):** *[Dapinder: write 2–3 sentences on what you built and tested.]*
+**Dapinder Sidhu (Student B):** I implemented Part 4 ('greedy_select'), Part 5 ('dp_select'), and Part 6 ('bfs_reachable', 'dijkstra', and 'mst_kruskal'). at capacity 6, greedy scored 6, DP scored 8 with ["b","c"]. I ran the checker until my parts passed, and I caught and fixed real bugs along the way.
